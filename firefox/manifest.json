@@ -14,7 +14,7 @@
     "scripts": ["background.js"]
   },
   "sidebar_action": {
-    "default_title": "Job Summary",
+    "default_title": "My Bookmarks",
     "default_panel": "sidebar.html",
     "default_icon": "icon.svg"
   },

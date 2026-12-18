@@ -1,13 +1,15 @@
 # MyExt — personal Firefox extension
 
-Single Firefox extension (manifest name "MyExt", gecko id `myext@local`) bundling four personal features in one install:
+Single Firefox extension (manifest name "MyExt", gecko id `myext@local`) bundling several personal features in one install:
 
-- **LinkedIn job sidebar** — `sidebar_action`, content scripts injected on `linkedin.com/jobs/*`. Extracts company/recruiter info from the DOM (`extractor.js` + `content.js`), rendered in `sidebar.html`/`sidebar.js`.
+- **Sidebar** (`sidebar_action`, `sidebar.html`/`sidebar.js`/`sidebar.css`) — one panel with a top switcher between two views (defaults to **My Bookmarks**; last-used view persists via `lastSidebarView`). Firefox only allows one sidebar panel per extension, hence the in-panel switcher rather than two sidebar entries.
+  - **My Bookmarks** — a from-scratch clone of the native Firefox bookmarks sidebar (full folder+bookmark tree, click opens in current tab / ctrl+click or middle-click in a new tab) with the three things native never got: search that also matches **folder** names (a matching folder reveals all its contents), a **Select current page** checkbox that highlights + scrolls to the bookmark for the active tab and tracks tab switches/navigation, and a **collapse/expand-all** button. Tree logic lives in `bookmarks-panel.js` as `createBookmarksPanel({treeEl, searchEl, collapseBtn, trackChk})` — deliberately decoupled from the sidebar DOM so a future full-tab page can reuse it. Expanded-folder set persists (`bmExpandedFolders`), checkbox state persists (`bmTrackCurrent`).
+  - **Job Summary** (LinkedIn) — content scripts injected on `linkedin.com/jobs/*` extract company/recruiter info from the DOM (`extractor.js` + `content.js`); only auto-scans while its view is active.
 - **YT playlist thumbnails** (`playlist.html`/`playlist.js`) — pick a bookmark folder from a dropdown, shows its YouTube video bookmarks as a full-tab thumbnail grid. Last-selected folder persists via `browser.storage.local`.
 - **YT browse** (`browse.html`/`browse.js`) — the whole bookmark folder tree rendered on the left (all folders, nested, no filtering), clicking a folder shows its direct YouTube video children as a thumbnail grid on the right. Same idea as the playlist dropdown but navigable as a tree; last-selected folder persists separately (`lastBrowseFolderId`).
 - **YT search across bookmarks + history** (`search.html`/`search.js`) — same thumbnail grid, filterable by a search box, sourced from all bookmarked + visited YouTube videos.
 
-The three YT pages are reached via the `browser_action` toolbar popup (`popup.html`); the LinkedIn feature uses the native sidebar. Shared YT helpers/styles live in `yt-common.js` / `yt-style.css` (named with a `yt-` prefix to avoid clashing with the LinkedIn feature's `common`-style filenames).
+The three YT pages are reached via the `browser_action` toolbar popup (`popup.html`); My Bookmarks and the LinkedIn Job Summary live in the extension's sidebar (see above). Shared YT helpers/styles live in `yt-common.js` / `yt-style.css` (named with a `yt-` prefix to avoid clashing with the LinkedIn feature's `common`-style filenames).
 
 This directory used to be `pageSummary/` (LinkedIn-only). It was renamed to `firefox/` and the extension renamed to MyExt when the YT features were merged in — single extension, not separate ones, since it's all personal/no-store use and extra manifests just add config overhead.
 

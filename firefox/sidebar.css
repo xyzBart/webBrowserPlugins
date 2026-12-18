@@ -4,18 +4,194 @@
   padding: 0;
 }
 
+html, body {
+  height: 100%;
+}
+
 body {
   background: #1b1b1b;
   color: #e0e0e0;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-size: 13px;
-  padding: 10px;
+  padding: 8px;
 }
 
 #root {
   display: flex;
   flex-direction: column;
   gap: 6px;
+  height: 100%;
+}
+
+/* --- view switcher --- */
+
+.view-switch {
+  display: flex;
+  gap: 4px;
+}
+
+.view-tab {
+  flex: 1;
+  padding: 6px 4px;
+  background: #242424;
+  color: #999;
+  border: 1px solid #333;
+  border-radius: 5px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.view-tab:hover {
+  background: #2d2d2d;
+  color: #ccc;
+}
+
+.view-tab.active {
+  background: #3a2f12;
+  color: #ffcf6b;
+  border-color: #5a4714;
+}
+
+.view {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 0;
+  flex: 1;
+}
+
+.view[hidden] {
+  display: none;
+}
+
+/* --- bookmarks panel --- */
+
+.bm-toolbar {
+  display: flex;
+  gap: 4px;
+}
+
+#bm-search {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 8px;
+  background: #242424;
+  color: #e0e0e0;
+  border: 1px solid #333;
+  border-radius: 5px;
+  font-size: 12px;
+}
+
+#bm-search:focus {
+  outline: none;
+  border-color: #5a4714;
+}
+
+.bm-btn {
+  flex: 0 0 auto;
+  width: 30px;
+  background: #242424;
+  color: #bbb;
+  border: 1px solid #333;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.bm-btn:hover {
+  background: #2d2d2d;
+  color: #eee;
+}
+
+.bm-track {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #999;
+  cursor: pointer;
+}
+
+.bm-track input {
+  cursor: pointer;
+}
+
+.bm-tree {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.bm-tree ul {
+  list-style: none;
+}
+
+.bm-tree .bm-children {
+  margin-left: 14px;
+}
+
+.bm-children.bm-collapsed {
+  display: none;
+}
+
+.bm-hidden {
+  display: none;
+}
+
+.bm-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 4px;
+  border-radius: 4px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.bm-row:hover {
+  background: #262626;
+}
+
+.bm-toggle {
+  flex: 0 0 12px;
+  font-size: 9px;
+  color: #777;
+  text-align: center;
+}
+
+.bm-flabel {
+  color: #d7d7d7;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bm-bookmark {
+  padding: 1px 0;
+}
+
+.bm-link {
+  display: block;
+  padding: 3px 4px 3px 18px;
+  color: #bcbcbc;
+  text-decoration: none;
+  border-radius: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bm-link:hover {
+  background: #262626;
+  color: #fff;
+}
+
+.bm-link.bm-current {
+  background: #1d3a5c;
+  color: #cfe6ff;
+  box-shadow: inset 2px 0 0 #4a90d9;
 }
 
 .ps-title {

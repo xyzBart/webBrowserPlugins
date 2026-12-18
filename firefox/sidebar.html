@@ -2,15 +2,35 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Job Summary</title>
+  <title>MyExt Sidebar</title>
   <link rel="stylesheet" href="sidebar.css">
 </head>
 <body>
   <div id="root">
-    <div class="ps-title">Job Summary</div>
-    <div id="content" class="ps-loading">Open a LinkedIn job page to see info here.</div>
-    <button class="ps-refresh" id="refresh-btn">↺ Re-scan</button>
+    <div class="view-switch">
+      <button class="view-tab active" data-view="bookmarks">My Bookmarks</button>
+      <button class="view-tab" data-view="job">Job Summary</button>
+    </div>
+
+    <!-- My Bookmarks -->
+    <section id="bm-view" class="view">
+      <div class="bm-toolbar">
+        <input id="bm-search" type="search" placeholder="Search bookmarks &amp; folders" autocomplete="off">
+        <button id="bm-collapse" class="bm-btn" title="Collapse / expand all">⊟</button>
+      </div>
+      <label class="bm-track">
+        <input type="checkbox" id="bm-track"> Select current page
+      </label>
+      <div id="bm-tree" class="bm-tree"></div>
+    </section>
+
+    <!-- Job Summary (LinkedIn) -->
+    <section id="job-view" class="view" hidden>
+      <div id="content" class="ps-loading">Open a LinkedIn job page to see info here.</div>
+      <button class="ps-refresh" id="refresh-btn">↺ Re-scan</button>
+    </section>
   </div>
+  <script src="bookmarks-panel.js"></script>
   <script src="sidebar.js"></script>
 </body>
 </html>

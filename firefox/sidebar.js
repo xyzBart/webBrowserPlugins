@@ -114,14 +114,47 @@ function debouncedScan() {
 }
 
 document.getElementById('refresh-btn').addEventListener('click', scan);
-browser.tabs.onActivated.addListener(debouncedScan);
+browser.tabs.onActivated.addListener(() => { if (currentView === 'job') debouncedScan(); });
 browser.tabs.onUpdated.addListener((_tabId, changeInfo) => {
-  if (changeInfo.status === 'complete') debouncedScan();
+  if (changeInfo.status === 'complete' && currentView === 'job') debouncedScan();
 });
 
 // Content script notifies us when the pill row finishes rendering
 browser.runtime.onMessage.addListener((msg) => {
-  if (msg.type === 'PAGE_UPDATED') scan();
+  if (msg.type === 'PAGE_UPDATED' && currentView === 'job') scan();
 });
 
-scan();
+// --- view switching (My Bookmarks / Job Summary) ---------------------------
+
+const VIEW_KEY = 'lastSidebarView';
+let currentView = 'bookmarks';
+const views = {
+  bookmarks: document.getElementById('bm-view'),
+  job: document.getElementById('job-view'),
+};
+
+function showView(name) {
+  currentView = name;
+  for (const [key, el] of Object.entries(views)) el.hidden = key !== name;
+  for (const tab of document.querySelectorAll('.view-tab')) {
+    tab.classList.toggle('active', tab.dataset.view === name);
+  }
+  browser.storage.local.set({ [VIEW_KEY]: name });
+  if (name === 'job') scan();
+}
+
+for (const tab of document.querySelectorAll('.view-tab')) {
+  tab.addEventListener('click', () => showView(tab.dataset.view));
+}
+
+// Build the bookmarks panel once; it tracks tabs on its own.
+createBookmarksPanel({
+  treeEl: document.getElementById('bm-tree'),
+  searchEl: document.getElementById('bm-search'),
+  collapseBtn: document.getElementById('bm-collapse'),
+  trackChk: document.getElementById('bm-track'),
+});
+
+browser.storage.local.get(VIEW_KEY).then((stored) => {
+  showView(stored[VIEW_KEY] === 'job' ? 'job' : 'bookmarks');
+});
